@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Midnight Tea Stall — 午夜茶摊</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;background:#12082b;color:#fff;overflow:hidden}
+#app{width:1280px;height:720px;margin:0 auto;position:relative;background:radial-gradient(1000px 460px at 50% -12%,#7a2a9e 0,#3a1666 42%,transparent 72%),radial-gradient(700px 380px at 12% 8%,#ff4d8d2e,transparent 65%),radial-gradient(700px 380px at 88% 8%,#ff9d3c26,transparent 65%),linear-gradient(180deg,#2a1152 0,#1a0b3a 46%,#10062a 100%);overflow:hidden;box-shadow:inset 0 0 180px #05010fb8}
+.lanterns{position:absolute;inset:0;pointer-events:none;z-index:1}
+/* bubble-tea cup lanterns: glowing cartoon boba cup, straw, pearls, no rope */
+.lantern{position:absolute;filter:drop-shadow(0 0 30px #ffb70373) drop-shadow(0 12px 18px #000a)}
+.lantern svg{display:block;width:100%;height:auto;overflow:visible}
+.lantern.dim{opacity:.82;filter:saturate(.9) drop-shadow(0 0 20px #ffb7034d)}
+.stars{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.7px),radial-gradient(#ffd98a 1.1px,transparent 1.8px),radial-gradient(#b8f4ff .8px,transparent 1.4px);background-size:173px 131px,257px 181px,113px 97px;background-position:23px 31px,71px 53px,11px 67px;opacity:.32;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 96%);mask-image:linear-gradient(180deg,#000 55%,transparent 96%)}
+.moon{position:absolute;right:158px;top:58px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 68% 62%,#f4d58a55 0 6px,transparent 7px),radial-gradient(circle at 34% 30%,#f4d58a66 0 4px,transparent 5px),radial-gradient(circle at 38% 36%,#fffbe8,#ffe9a8 58%,#f0c35c);box-shadow:0 0 34px #ffd16688,0 0 90px #ffd16644;opacity:.94}
+.skyline{position:absolute;left:0;right:0;bottom:0;height:126px;opacity:.3;filter:blur(.6px);-webkit-mask-image:linear-gradient(180deg,transparent,#000 34%);mask-image:linear-gradient(180deg,transparent,#000 34%);background:linear-gradient(#0a0420,#0a0420) 0 70px/150px 80px no-repeat,linear-gradient(#0d0626,#0d0626) 130px 40px/110px 110px no-repeat,linear-gradient(#0a0420,#0a0420) 260px 84px/180px 66px no-repeat,linear-gradient(#0d0626,#0d0626) 840px 78px/170px 72px no-repeat,linear-gradient(#0a0420,#0a0420) 990px 36px/120px 114px no-repeat,linear-gradient(#0d0626,#0d0626) 1130px 66px/150px 84px no-repeat}
+.skyline:after{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffd98a 1.8px,transparent 2.5px),radial-gradient(#7ef0d4 1.4px,transparent 2.1px);background-size:67px 43px,91px 57px;background-position:17px 62px,39px 84px;opacity:.55}
+.glowfloor{position:absolute;left:0;right:0;bottom:0;height:190px;background:radial-gradient(760px 190px at 50% 118%,#ff9d3c30,transparent 70%);pointer-events:none}
+.awning{position:absolute;left:-8px;right:-8px;top:0;height:30px;z-index:3;
+ background:linear-gradient(180deg,#ffffff38,transparent 38%,#00000030 88%),repeating-linear-gradient(90deg,#d93a2b 0 32px,#f0563a 32px 64px,#f7e3bc 64px 96px,#fff6de 96px 128px);
+ box-shadow:0 4px 14px #0007}
+.awning:after{content:"";position:absolute;left:0;right:0;top:30px;height:15px;background:radial-gradient(circle at 32px -5px,#e94f37 18px,#c22e1f 19px,transparent 20px),radial-gradient(circle at 96px -5px,#fff3d6 18px,#e8d3a8 19px,transparent 20px);background-size:128px 15px;background-repeat:repeat-x;filter:drop-shadow(0 3px 4px #0006)}
+.screen{position:absolute;inset:0;display:none;z-index:2}.screen.on{display:block}
+/* title */
+#title{text-align:center;padding-top:56px}.sign{display:inline-block;padding:18px 54px 22px;border:4px solid #ffd166;border-radius:26px;background:#1d0b3acc;box-shadow:0 0 0 6px #ff4d8d55,0 0 60px #ff4d8d88}
+h1{font-size:72px;letter-spacing:1px;line-height:.95;color:#fff;text-shadow:0 4px 0 #ff4d8d,0 8px 0 #7c2d8f,0 14px 34px #000}h1 .gold{color:#ffd166}
+.cn{font-size:34px;letter-spacing:18px;color:#7ef0d4;font-weight:900;margin-top:8px;text-indent:18px}
+.tag{font-size:23px;margin:22px auto 6px;color:#ffe9f4;font-weight:700}.tag b{color:#ffd166}
+.fan{display:flex;justify-content:center;gap:14px;margin:16px 0 14px;position:relative;z-index:1}
+#title .btn{position:relative;z-index:2}.fan .card{transform:rotate(var(--r)) translateY(var(--y))}
+.btn{cursor:pointer;border:0;border-radius:999px;padding:16px 44px;font-size:26px;font-weight:900;color:#2b0a3d;background:linear-gradient(#ffe29a,#ffb703);box-shadow:0 7px 0 #c46a00,0 16px 34px #0009}.btn:hover{filter:brightness(1.07)}.btn:active{transform:translateY(4px);box-shadow:0 3px 0 #c46a00}
+.how{margin-top:15px;font-size:15.5px;line-height:1.55;color:#d9c8ff;text-shadow:0 2px 8px #000}.how b{color:#7ef0d4}
+/* cards */
+.card{width:148px;height:182px;border-radius:18px;background:linear-gradient(165deg,#fff8e7,#ffe3b3);color:#33124d;border:4px solid #fff;box-shadow:0 14px 28px #000a,inset 0 0 0 3px #ffb70366;position:relative;padding:12px;text-align:left;flex:none;transition:transform .16s,box-shadow .16s}
+.card .cost{position:absolute;top:-14px;left:-14px;width:46px;height:46px;border-radius:50%;background:#ff4d8d;color:#fff;display:grid;place-items:center;font-size:25px;font-weight:900;border:3px solid #fff;box-shadow:0 6px 14px #0008}
+.card .suit{text-align:center;padding:0 26px;font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#8a4b00}
+.card .icon{font-size:54px;text-align:center;line-height:1.15;margin:2px 0}.card .name{font-size:21px;font-weight:900;text-align:center;line-height:1.05}
+.card .desc{font-size:11.5px;text-align:left;color:#6b4a2f;margin-top:4px;line-height:1.2;font-weight:700;padding:0 54px 0 2px;min-height:28px;max-height:28px;overflow:hidden}
+
+.card[data-f="Pearl"]{background:linear-gradient(165deg,#fff8e7,#ffd9a0)}.card[data-f="Coconut"]{background:linear-gradient(165deg,#ffffff,#e8f3e2)}
+.card[data-f="Pudding"]{background:linear-gradient(165deg,#fff6da,#ffdf8e)}.card[data-f="Taro"]{background:linear-gradient(165deg,#f6ecff,#d9c2ff)}
+.card[data-f="Matcha"]{background:linear-gradient(165deg,#eefbe8,#b8e6a0)}.card[data-f="Strawberry"]{background:linear-gradient(165deg,#fff0f4,#ffb3c8)}
+.card[data-f="Signature"]{background:linear-gradient(165deg,#fff3c4,#ffd166);border-color:#fff7d6}
+.card[data-f="Sabotage"]{background:linear-gradient(165deg,#ffe9e2,#ffb59d)}
+.card.match{box-shadow:0 0 0 4px #ff4d8d,0 14px 28px #000a}.card.match .suit{color:#c2185b}
+.card.sel:after{content:"✓";position:absolute;top:-14px;right:-12px;width:36px;height:36px;border-radius:50%;background:#2ec4b6;color:#fff;display:grid;place-items:center;font-size:22px;font-weight:900;border:3px solid #fff;box-shadow:0 6px 14px #0008}
+.card .pow{position:absolute;right:10px;bottom:8px;font-size:15px;font-weight:900;color:#c2185b}.card .pow b{font-size:30px}
+.card.small{width:104px;height:128px;padding:7px;border-radius:14px}.card.small .icon{font-size:29px;line-height:1.05}.card.small .name{font-size:14px;line-height:1.02}.card.small .desc{display:none}.card.small .suit{font-size:9.5px;letter-spacing:0;padding:0 4px 0 20px}.card.small .cost{width:34px;height:34px;font-size:19px;top:-10px;left:-10px}.card.small .pow{bottom:4px;right:8px}.card.small .pow b{font-size:19px}
+.card.back{background:repeating-linear-gradient(45deg,#7c2d8f 0 12px,#5b1d8f 12px 24px);color:#ffd166;display:grid;place-items:center;font-size:40px}
+.card.sel{transform:translateY(-13px);box-shadow:0 0 0 5px #7ef0d4,0 24px 34px #000b}.card.dim{opacity:.55}
+button.card{cursor:pointer;font:inherit}
+/* table */
+#table{padding:42px 26px 6px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.plate{display:flex;align-items:center;gap:14px;background:#1d0b3ae8;border:3px solid #ffd16644;border-radius:20px;padding:8px 18px 8px 10px;min-width:340px;box-shadow:0 10px 24px #0009;backdrop-filter:blur(3px)}
+.avatar{width:50px;height:50px;flex:none;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-size:32px;line-height:1;background:linear-gradient(#ff9d3c,#e94f37);border:3px solid #ffd166}
+.avatar.you{background:linear-gradient(#2ec4b6,#118ab2);font-size:27px}
+.who{font-size:20px;font-weight:900}.sub{font-size:13px;color:#d9c8ff;font-weight:700}
+.score{margin-left:auto;text-align:right}.score .n{font-size:40px;font-weight:900;color:#ffd166;line-height:1}.score .l{font-size:11px;letter-spacing:2px;color:#d9c8ff;font-weight:900}
+.round{text-align:center;background:#1d0b3ad9;border:2px solid #ffffff26;border-radius:18px;padding:4px 22px 6px;box-shadow:0 10px 24px #0009;backdrop-filter:blur(3px)}.round .r{font-size:26px;font-weight:900;color:#7ef0d4}.round .d{font-size:14px;color:#d9c8ff;font-weight:700}
+.row{display:flex;justify-content:center;gap:14px;align-items:flex-end}
+#oppHand{margin-top:7px}
+.center{display:flex;justify-content:center;align-items:center;gap:26px;margin:5px 0 0}
+.order{width:300px;background:linear-gradient(160deg,#fff,#ffe9f4);color:#33124d;border-radius:20px;padding:10px 18px;text-align:center;border:4px solid #ff4d8d;box-shadow:0 16px 34px #000a}
+.order .k{font-size:12px;letter-spacing:3px;font-weight:900;color:#c2185b}.order .want{font-size:30px;font-weight:900;margin:2px 0}.order .bonus{font-size:16px;font-weight:800;color:#6b4a2f}.order .bonus b{color:#c2185b}.order .next{margin-top:7px;display:inline-block;background:#33124d;color:#7ef0d4;font-size:13px;font-weight:900;border-radius:999px;padding:3px 12px}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:5px}.dots i{width:11px;height:11px;border-radius:50%;background:#ffffff33;border:2px solid #ffffff55}.dots i.done{background:#ffd166}.dots i.now{background:#ff4d8d;box-shadow:0 0 10px #ff4d8d}
+.tray{width:250px;min-height:88px;border:3px dashed #ffffff55;border-radius:18px;background:#ffffff14;padding:10px;text-align:center}
+.tray .k{font-size:12px;letter-spacing:2px;font-weight:900;color:#d9c8ff}.tray .v{font-size:44px;font-weight:900;color:#ffd166;line-height:1.1}.tray .m{font-size:14px;font-weight:700;color:#ffe9f4;min-height:20px}
+#msg{text-align:center;font-size:19px;font-weight:900;color:#ffe29a;min-height:25px;margin:3px 0 19px;position:relative;z-index:3;text-shadow:0 2px 10px #000,0 0 18px #1a0b3a}
+#myHand{margin-top:2px}
+.controls{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:7px}
+#serve{font-size:20px;padding:9px 34px}#serve:disabled{opacity:.45;cursor:not-allowed}
+.keys{font-size:14px;color:#d9c8ff;font-weight:700}.keys b{color:#fff;background:#ffffff2b;border-radius:6px;padding:1px 7px}
+/* end */
+#end{text-align:center;padding-top:96px;background:radial-gradient(800px 480px at 50% 30%,#ff4d8d44,transparent)}
+#end.lose{background:radial-gradient(800px 480px at 50% 30%,#3a4a8f66,transparent)}
+#endIcon{font-size:104px;line-height:1;filter:drop-shadow(0 16px 26px #000a)}
+#endTitle{font-size:76px;font-weight:900;text-shadow:0 5px 0 #ff4d8d,0 12px 34px #000}
+#end.lose #endTitle{text-shadow:0 5px 0 #3a4a8f,0 12px 34px #000}
+#endSub{font-size:24px;font-weight:800;color:#ffe9f4;margin:10px 0 24px}
+.final{display:flex;justify-content:center;gap:22px;margin-bottom:30px}
+.final .box{background:#1d0b3add;border:3px solid #ffd166;border-radius:22px;padding:16px 42px}.final .box .n{font-size:58px;font-weight:900;color:#ffd166;line-height:1}.final .box .l{font-size:13px;letter-spacing:2px;font-weight:900;color:#d9c8ff}
+#end>*:not(.confetti){position:relative;z-index:2}
+.confetti{position:absolute;z-index:1;width:12px;height:18px;top:-24px;animation:fall linear forwards}@keyframes fall{to{transform:translateY(780px) rotate(680deg)}}
+</style></head><body>
+<div id="app"><div class="stars"></div><div class="moon"></div><div class="skyline"></div><div class="glowfloor"></div><div class="lanterns" id="lanterns"></div><div class="awning"></div>
+
+<section class="screen on" id="title">
+ <div class="sign"><h1>MIDNIGHT<br><span class="gold">TEA STALL</span></h1><div class="cn">午夜茶摊</div></div>
+ <p class="tag">Out-serve the rival stall. <b>Best cup wins the customer!</b></p>
+ <div class="fan" id="fan"></div>
+ <button class="btn" id="start">▶ &nbsp;OPEN THE STALL</button>
+ <p class="how">Pick <b>up to 3 cards</b> · match the craving <b>+3 each</b> · pair <b>+4</b> · trio <b>+8</b> · ★ doubles your best · 🌶 steals 4 · win by 10+ for a <b>+5 tip</b><br>The <b>next craving</b> is always shown — save the right card! Most ★ after <b>6 customers</b> rules the night market. Keys <b>1–5</b>, <b>Enter</b> serve.</p>
+</section>
+
+<section class="screen" id="table">
+ <div class="topbar">
+  <div class="plate"><div class="avatar">🦊</div><div><div class="who">Rival Fox</div><div class="sub">opponent stall</div></div><div class="score"><div class="n" id="oppScore">0</div><div class="l">POPULARITY ★</div></div></div>
+  <div class="round"><div class="r" id="roundLbl">CUSTOMER 1 / 6</div><div class="d" id="cupsLbl">cups won&nbsp; you 0 — 0 fox</div><div class="dots" id="dots"></div></div>
+  <div class="plate"><div class="avatar you">🧑‍🍳</div><div><div class="who">You</div><div class="sub">your stall</div></div><div class="score"><div class="n" id="myScore">0</div><div class="l">POPULARITY ★</div></div></div>
+ </div>
+ <div class="row" id="oppHand"></div>
+ <div class="center">
+  <div class="tray"><div class="k">FOX SERVES</div><div class="v" id="oppTray">—</div><div class="m" id="oppTrayMsg"></div></div>
+  <div class="order"><div class="k">🧑 TONIGHT'S CRAVING</div><div class="want" id="want">🧋 Pearl</div><div class="bonus" id="wantBonus">Pearl cards score <b>+3</b> each</div><div class="next" id="nextWant">next customer craves …</div></div>
+  <div class="tray"><div class="k">YOUR CUP</div><div class="v" id="myTray">0</div><div class="m" id="myTrayMsg">pick up to 3 cards</div></div>
+ </div>
+ <div id="msg">A customer steps up to the stalls…</div>
+ <div class="row" id="myHand"></div>
+ <div class="controls"><button class="btn" id="serve" disabled>SERVE THE CUP ☕</button><span class="keys"><b>1–5</b> pick card &nbsp;<b>Enter</b> serve &nbsp;<b>R</b> restart</span></div>
+</section>
+
+<section class="screen" id="end">
+ <div id="endIcon">🏆</div><div id="endTitle">NIGHT MARKET CHAMPION!</div>
+ <p id="endSub">The last customer raises your cup. The fox packs up early.</p>
+ <div class="final"><div class="box"><div class="n" id="finMy">42</div><div class="l">YOUR POPULARITY ★</div></div><div class="box"><div class="n" id="finOpp">31</div><div class="l">RIVAL FOX ★</div></div></div>
+ <button class="btn" id="again">↻ &nbsp;PLAY ANOTHER NIGHT</button>
+ <p class="how">Press <b>R</b> to restart</p>
+</section>
+</div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const FLAVORS=[["Pearl","🧋"],["Coconut","🥥"],["Pudding","🍮"],["Taro","🍠"],["Matcha","🍵"],["Strawberry","🍓"]];
+let seed=(+new URLSearchParams(location.search).get("seed"))||Date.now()%2147483647;
+const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=(rnd()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function makeDeck(){const d=[];for(const[f,icon]of FLAVORS)for(let v=2;v<=9;v++)d.push({kind:"ing",flavor:f,icon,name:f+" "+["","", "Bite","Sip","Cup","Mug","Bowl","Pot","Feast","Legend"][v],pow:v,desc:"Craving +3"});
+ for(let i=0;i<4;i++)d.push({kind:"sig",flavor:"Signature",icon:"★",name:"Signature Star",pow:1,desc:"Doubles best"});
+ for(let i=0;i<4;i++)d.push({kind:"chili",flavor:"Sabotage",icon:"🌶",name:"Chili Prank",pow:0,desc:"Steals 4"});
+ return shuffle(d)}
+let deck,myHand,oppHand,sel,round,myScore,oppScore,myCups,oppCups,want,busy,cravings=[];
+function cardHTML(c,small){return `<div class="cost">${c.pow}</div><div class="suit">${c.flavor}</div><div class="icon">${c.icon}</div><div class="name">${c.name}</div><div class="desc">${c.desc}</div><div class="pow">POW <b>${c.pow}</b></div>`}
+function scoreCup(cards){let base=0,match=0;const counts={};let best=0,sig=false,chili=0;
+ for(const c of cards){base+=c.pow;if(c.flavor===want)match++;counts[c.flavor]=(counts[c.flavor]||0)+1;best=Math.max(best,c.pow);if(c.kind==="sig")sig=true;if(c.kind==="chili")chili++}
+ let pair=0,trio=0;for(const f in counts)if(f!=="Signature"&&f!=="Sabotage"){if(counts[f]>=2)pair+=4*(counts[f]-1);if(counts[f]>=3)trio+=8}
+ const dbl=sig?best:0;return{total:base+match*3+pair+trio+dbl,parts:[base+" power",match?`+${match*3} craving`:"",pair?`+${pair} pair`:"",trio?`+${trio} TRIO!`:"",dbl?`+${dbl} ★double`:""].filter(Boolean).join(" · "),chili}}
+function render(){ $("oppScore").textContent=oppScore;$("myScore").textContent=myScore;
+ $("roundLbl").textContent="CUSTOMER "+Math.min(round,6)+" / 6";
+ $("cupsLbl").innerHTML=`cups won&nbsp; you ${myCups} — ${oppCups} fox`;
+ const w=FLAVORS.find(f=>f[0]===want);$("want").textContent=w[1]+" "+want;$("wantBonus").innerHTML=`${want} cards score <b>+3</b> each`;
+ const nx=cravings[round];$("nextWant").textContent=nx?`next customer craves ${FLAVORS.find(f=>f[0]===nx)[1]} ${nx} — save a card?`:"last customer of the night!";
+ $("dots").innerHTML=[1,2,3,4,5,6].map(i=>`<i class="${i<round?"done":i===round?"now":""}"></i>`).join("");
+ $("oppHand").innerHTML=oppHand.map(c=>`<div class="card small${c.flavor===want?" match":""}" data-f="${c.flavor}">${cardHTML(c,1)}</div>`).join("");
+ $("myHand").innerHTML=myHand.map((c,i)=>`<button class="card${sel.includes(i)?" sel":""}${c.flavor===want?" match":""}" data-f="${c.flavor}" data-i="${i}" aria-label="${c.name} power ${c.pow}">${cardHTML(c)}</button>`).join("");
+ document.querySelectorAll("#myHand .card").forEach(el=>el.onclick=()=>toggle(+el.dataset.i));
+ const mine=scoreCup(sel.map(i=>myHand[i]));
+ $("myTray").textContent=sel.length?mine.total:0;
+ $("myTrayMsg").textContent=sel.length?mine.parts+(mine.chili?` · 🌶 rival −${mine.chili*4}`:""):"pick up to 3 cards";
+ $("serve").disabled=!sel.length||busy;}
+function toggle(i){if(busy)return;const k=sel.indexOf(i);if(k>=0)sel.splice(k,1);else if(sel.length<3)sel.push(i);else{$("msg").textContent="A cup holds at most 3 cards!";return}beep(520+sel.length*90,.06);render()}
+function newRound(){$("oppTray").textContent="—";$("oppTrayMsg").textContent="";sel=[];busy=false;
+ while(myHand.length<5&&deck.length)myHand.push(deck.pop());
+ while(oppHand.length<5&&deck.length)oppHand.push(deck.pop());
+ want=cravings[round-1]||FLAVORS[(rnd()*FLAVORS.length)|0][0];
+ $("msg").textContent="A customer craves "+want+"! Build your best cup.";render()}
+function start(){deck=makeDeck();myHand=[];oppHand=[];round=1;myScore=oppScore=myCups=oppCups=0;
+ cravings=shuffle(FLAVORS.map(f=>f[0]));
+ $("title").classList.remove("on");$("end").classList.remove("on");$("table").classList.add("on");newRound()}
+function aiPick(){let best=null;const idx=[0,1,2,3,4];
+ for(let a=0;a<5;a++)for(let b=a;b<5;b++)for(let c=b;c<5;c++){const pick=[...new Set([a,b,c])];const s=scoreCup(pick.map(i=>oppHand[i])).total+(rnd()*2);
+  if(!best||s>best.s)best={pick,s}}return best.pick}
+function serve(){if(!sel.length||busy)return;busy=true;render();
+ const myCards=sel.map(i=>myHand[i]),oppIdx=aiPick(),oppCards=oppIdx.map(i=>oppHand[i]);
+ let mine=scoreCup(myCards),theirs=scoreCup(oppCards);
+ const myTotal=Math.max(0,mine.total-theirs.chili*4),oppTotal=Math.max(0,theirs.total-mine.chili*4);
+ $("oppTray").textContent=oppTotal;$("oppTrayMsg").textContent=theirs.parts+(theirs.chili?` · 🌶 you −${theirs.chili*4}`:"");
+ $("myTray").textContent=myTotal;
+ document.querySelectorAll("#oppHand .card").forEach((el,i)=>{if(oppIdx.includes(i))el.classList.add("sel");else el.classList.add("dim")});
+ let verdict;const tip=Math.abs(myTotal-oppTotal)>=10?5:0;
+ if(myTotal>oppTotal){myCups++;myScore+=myTotal+tip;oppScore+=Math.floor(oppTotal/2);verdict=`🎉 Customer chooses YOUR cup ${myTotal}–${oppTotal}! +${myTotal} ★${tip?" +5 tip for a blowout! 🪙":""}`;beep(880,.14);setTimeout(()=>beep(1174,.18),130)}
+ else if(oppTotal>myTotal){oppCups++;oppScore+=oppTotal+tip;myScore+=Math.floor(myTotal/2);verdict=`🦊 The fox wins this customer ${oppTotal}–${myTotal}.${tip?" +5 tip for a blowout! 🪙":""}`;beep(220,.22)}
+ else{myScore+=myTotal;oppScore+=oppTotal;verdict=`🤝 Dead heat ${myTotal}–${oppTotal}! Both stalls gain ★.`}
+ $("msg").textContent=verdict;
+ myHand=myHand.filter((_,i)=>!sel.includes(i));oppHand=oppHand.filter((_,i)=>!oppIdx.includes(i));
+ setTimeout(()=>{round++;if(round>6)end();else newRound()},1900)}
+function end(){const win=myScore>oppScore,tie=myScore===oppScore;
+ $("table").classList.remove("on");const e=$("end");e.classList.add("on");e.classList.toggle("lose",!win);
+ $("endIcon").textContent=win?"🏆":tie?"🤝":"🌧️";
+ $("endTitle").textContent=win?"NIGHT MARKET CHAMPION!":tie?"A PERFECT TIE!":"THE FOX TAKES THE NIGHT";
+ $("endSub").textContent=win?"The last customer raises your cup. The fox packs up early.":tie?"Two stalls, one legend. Run it back tomorrow night.":"Rain on your lanterns tonight — shuffle up and win the rematch.";
+ $("finMy").textContent=myScore;$("finOpp").textContent=oppScore;
+ if(win)for(let i=0;i<70;i++){const c=document.createElement("div");c.className="confetti";c.style.left=rnd()*1280+"px";c.style.background=["#ff4d8d","#ffd166","#7ef0d4","#ff9d3c"][i%4];c.style.animationDuration=2+rnd()*2+"s";c.style.animationDelay=rnd()*.7+"s";e.appendChild(c)}}
+let AC;function beep(f,t){try{AC=AC||new(window.AudioContext||webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type="sine";g.gain.setValueAtTime(.12,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+t);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+t)}catch(e){}}
+$("start").onclick=start;$("again").onclick=start;$("serve").onclick=serve;
+addEventListener("keydown",e=>{if(e.key>="1"&&e.key<="5"&&$("table").classList.contains("on"))toggle(+e.key-1);
+ else if(e.key==="Enter"){if($("title").classList.contains("on")||$("end").classList.contains("on"))start();else serve()}
+ else if(e.key.toLowerCase()==="r")start()});
+/* lanterns + title fan */
+const bobaLantern=`<svg viewBox="0 0 110 164" aria-hidden="true"><defs>
+<linearGradient id="teaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9b8"/><stop offset=".34" stop-color="#ffc95e"/><stop offset=".72" stop-color="#ff9d3c"/><stop offset="1" stop-color="#f07f2e"/></linearGradient>
+<linearGradient id="lidG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6de"/><stop offset="1" stop-color="#ffd9a0"/></linearGradient></defs>
+<ellipse cx="55" cy="86" rx="52" ry="62" fill="#ffb703" opacity=".24"/>
+<g transform="rotate(18 74 34)"><rect x="66" y="2" width="15" height="58" rx="7.5" fill="#ff4d8d"/><rect x="66" y="12" width="15" height="8" fill="#fff0f4"/><rect x="66" y="30" width="15" height="8" fill="#fff0f4"/><rect x="66" y="2" width="15" height="58" rx="7.5" fill="none" stroke="#c2185b" stroke-width="3"/></g>
+<path d="M14 58 Q16 34 55 32 Q94 34 96 58 Z" fill="url(#lidG)" stroke="#fff6de" stroke-width="4" stroke-linejoin="round"/>
+<rect x="9" y="54" width="92" height="13" rx="6.5" fill="#e94f37" stroke="#fff6de" stroke-width="3.5"/>
+<path d="M15 67 L95 67 L88 140 Q87 152 75 152 L35 152 Q23 152 22 140 Z" fill="url(#teaG)" stroke="#fff6de" stroke-width="4.5" stroke-linejoin="round"/>
+<path d="M17 78 Q30 70 42 78 Q55 86 68 78 Q81 70 93 78 L92 90 Q55 100 18 90 Z" fill="#fff3d6" opacity=".92"/>
+<g fill="#4a2410"><circle cx="34" cy="140" r="8"/><circle cx="50" cy="144" r="8.5"/><circle cx="66" cy="144" r="8.5"/><circle cx="80" cy="139" r="7.5"/><circle cx="42" cy="131" r="7"/><circle cx="59" cy="133" r="7.5"/><circle cx="74" cy="130" r="6.5"/></g>
+<g fill="#8a5a33" opacity=".85"><circle cx="31" cy="137" r="2.4"/><circle cx="47" cy="141" r="2.4"/><circle cx="63" cy="141" r="2.4"/><circle cx="56" cy="130" r="2.2"/></g>
+<circle cx="55" cy="108" r="19" fill="#fff6de" stroke="#e94f37" stroke-width="3.5"/>
+<text x="55" y="117" text-anchor="middle" font-size="23" font-weight="900" fill="#c22e1f" font-family="ui-rounded,'Trebuchet MS',sans-serif">茶</text>
+<ellipse cx="30" cy="110" rx="6" ry="4" fill="#ff8fab" opacity=".75"/><ellipse cx="80" cy="110" rx="6" ry="4" fill="#ff8fab" opacity=".75"/>
+<path d="M27 76 Q25 104 29 132" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity=".5"/>
+<path d="M12 34 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5 Z" fill="#ffd166"/>
+<path d="M98 96 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 Z" fill="#7ef0d4" opacity=".9"/>
+</svg>`;
+$("lanterns").innerHTML=[[8,134,108],[1164,134,108],[30,434,84],[1166,434,84]].map(([x,y,w],i)=>`<div class="lantern${i>1?" dim":""}" style="left:${x}px;top:${y}px;width:${w}px">${bobaLantern}</div>`).join("");
+const fanCards=[{kind:"ing",flavor:"Pearl",icon:"🧋",name:"Pearl Legend",pow:9,desc:"Craving +3"},
+{kind:"sig",flavor:"Signature",icon:"★",name:"Signature Star",pow:1,desc:"Doubles best"},
+{kind:"ing",flavor:"Matcha",icon:"🍵",name:"Matcha Feast",pow:8,desc:"Craving +3"},
+{kind:"chili",flavor:"Sabotage",icon:"🌶",name:"Chili Prank",pow:0,desc:"Steals 4"}];
+$("fan").innerHTML=fanCards.map((c,i)=>`<div class="card" data-f="${c.flavor}" style="--r:${(i-1.5)*7}deg;--y:${Math.abs(i-1.5)*10}px">${cardHTML(c)}</div>`).join("");
+/* deterministic scenes for screenshots (real renders of this page) */
+const scene=new URLSearchParams(location.search).get("scene");
+if(scene==="table"){seed=20261218;start();round=3;myScore=27;oppScore=21;myCups=1;oppCups=1;want="Pearl";cravings=["Matcha","Taro","Pearl","Strawberry","Coconut","Pudding"];
+ myHand=[{kind:"ing",flavor:"Pearl",icon:"🧋",name:"Pearl Legend",pow:9,desc:"Craving +3"},
+ {kind:"ing",flavor:"Pearl",icon:"🧋",name:"Pearl Cup",pow:5,desc:"Craving +3"},
+ {kind:"sig",flavor:"Signature",icon:"★",name:"Signature Star",pow:1,desc:"Doubles best"},
+ {kind:"ing",flavor:"Matcha",icon:"🍵",name:"Matcha Feast",pow:8,desc:"Craving +3"},
+ {kind:"chili",flavor:"Sabotage",icon:"🌶",name:"Chili Prank",pow:0,desc:"Steals 4"}];
+ oppHand=[{kind:"ing",flavor:"Coconut",icon:"🥥",name:"Coconut Pot",pow:7,desc:""},{kind:"ing",flavor:"Pudding",icon:"🍮",name:"Pudding Mug",pow:6,desc:""},
+ {kind:"ing",flavor:"Pearl",icon:"🧋",name:"Pearl Bowl",pow:6,desc:""},{kind:"ing",flavor:"Taro",icon:"🍠",name:"Taro Feast",pow:8,desc:""},
+ {kind:"ing",flavor:"Strawberry",icon:"🍓",name:"Strawberry Cup",pow:5,desc:""}];
+ sel=[0,1,2];$("msg").textContent="Pearl pair + ★ Signature — a cup worth queuing for!";render()}
+if(scene==="win"||scene==="lose"){start();myScore=scene==="win"?46:24;oppScore=scene==="win"?31:43;end()}
+</script></body></html>
