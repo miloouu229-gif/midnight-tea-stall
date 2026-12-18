@@ -1,5 +1,9 @@
 # Midnight Tea Stall （午夜茶摊）
 
+[![make.fun · best-card-game-20261218-0000](https://make.fun/badge/best-card-game-20261218-0000.svg)](https://make.fun/bounty/best-card-game-20261218-0000?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
+[![rank](https://make.fun/badge/best-card-game-20261218-0000/miloouu229-gif/midnight-tea-stall/rank.svg)](https://make.fun/bounty/best-card-game-20261218-0000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
+[![reward](https://make.fun/badge/best-card-game-20261218-0000/miloouu229-gif/midnight-tea-stall/reward.svg)](https://make.fun/bounty/best-card-game-20261218-0000?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
+
 A neon night-market card duel for the make.fun bounty
 ["Make the best card game"](https://make.fun/bounty/best-card-game-20261218-0000).
 Original idea, art (CSS/emoji), sounds (WebAudio) and names — no commercial game copied.
